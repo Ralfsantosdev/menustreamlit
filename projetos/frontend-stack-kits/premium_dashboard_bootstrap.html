@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Bootstrap ERP - Premium Dashboard</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --erp-primary: #1e293b;
+      --erp-surface: #f8fafc;
+      --erp-border: #e2e8f0;
+      --bs-body-font-family: 'IBM Plex Sans', sans-serif;
+    }
+    body { background-color: var(--erp-surface); font-family: var(--bs-body-font-family); color: #334155; }
+    .font-mono { font-family: 'IBM Plex Mono', monospace; }
+    .sidebar { width: 250px; background-color: #ffffff; border-right: 1px solid var(--erp-border); height: 100vh; position: fixed; left: 0; top: 0; }
+    .main-content { margin-left: 250px; min-height: 100vh; }
+    
+    /* Interactions */
+    .nav-link { color: #64748b; font-size: 0.9rem; padding: 0.6rem 1rem; border-radius: 4px; margin-bottom: 2px; transition: all 0.2s ease; position: relative; }
+    .nav-link:hover { background-color: #f1f5f9; color: var(--erp-primary); transform: translateX(4px); }
+    .nav-link.active { background-color: #e2e8f0; color: var(--erp-primary); font-weight: 500; }
+    .nav-link i { transition: transform 0.2s; }
+    .nav-link:hover i { transform: scale(1.1); }
+    
+    .topbar { background-color: #ffffff; border-bottom: 1px solid var(--erp-border); height: 60px; }
+    
+    .hover-elevate { transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.2s; cursor: pointer; }
+    .hover-elevate:hover { transform: translateY(-3px); box-shadow: 0 10px 15px -3px rgba(0,0,0,0.05), 0 4px 6px -4px rgba(0,0,0,0.05) !important; border-color: #cbd5e1; }
+    
+    .btn { transition: all 0.2s; }
+    .btn:active { transform: scale(0.95); }
+    .btn:hover { box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
+    
+    .card { border: 1px solid var(--erp-border); border-radius: 6px; box-shadow: 0 1px 2px rgba(0,0,0,0.02); }
+    .card-header { background-color: #ffffff; border-bottom: 1px solid var(--erp-border); font-weight: 600; font-size: 0.95rem; }
+    
+    .table th { font-size: 0.8rem; text-transform: uppercase; color: #64748b; font-weight: 600; letter-spacing: 0.5px; border-bottom: 2px solid var(--erp-border); }
+    .table td { vertical-align: middle; font-size: 0.9rem; border-bottom: 1px solid var(--erp-border); transition: background-color 0.2s; }
+    .table tbody tr { cursor: pointer; transition: transform 0.1s; }
+    .table tbody tr:hover td { background-color: #f8fafc; color: var(--erp-primary); }
+    
+    .stat-value { font-size: 1.5rem; font-weight: 600; color: var(--erp-primary); transition: color 0.2s; }
+    .hover-elevate:hover .stat-value { color: #0f172a; }
+    
+    .badge-soft-success { background-color: #dcfce7; color: #166534; border: 1px solid #bbf7d0; }
+    .badge-soft-warning { background-color: #fef9c3; color: #854d0e; border: 1px solid #fef08a; }
+  </style>
+</head>
+<body>
+  
+  <div class="sidebar d-flex flex-col">
+    <div class="p-3 border-bottom d-flex align-items-center" style="height: 60px; cursor: pointer;" onmouseover="this.querySelector('i').style.transform='rotate(30deg)'" onmouseout="this.querySelector('i').style.transform='rotate(0)'">
+      <i class="bi bi-hexagon-fill fs-4 me-2" style="color: #0f172a; transition: transform 0.3s;"></i>
+      <span class="fs-5 fw-bold" style="color: #0f172a;">CorpSYS ERP</span>
+    </div>
+    <div class="p-3 flex-grow-1 overflow-auto">
+      <div class="text-uppercase text-muted mb-2 px-3" style="font-size: 0.7rem; font-weight: 600;">Geral</div>
+      <ul class="nav flex-column mb-4">
+        <li><a href="#" class="nav-link active"><i class="bi bi-bar-chart-fill me-2"></i> Dashboard</a></li>
+        <li><a href="#" class="nav-link"><i class="bi bi-cart me-2"></i> Pedidos</a></li>
+        <li><a href="#" class="nav-link"><i class="bi bi-people me-2"></i> Clientes</a></li>
+      </ul>
+      <div class="text-uppercase text-muted mb-2 px-3" style="font-size: 0.7rem; font-weight: 600;">Financeiro</div>
+      <ul class="nav flex-column">
+        <li><a href="#" class="nav-link"><i class="bi bi-receipt me-2"></i> Faturamento</a></li>
+        <li><a href="#" class="nav-link"><i class="bi bi-bank me-2"></i> Contas Bancárias</a></li>
+        <li><a href="#" class="nav-link"><i class="bi bi-file-earmark-text me-2"></i> Relatórios</a></li>
+      </ul>
+    </div>
+    <div class="p-3 border-top hover-elevate bg-white mx-2 mb-2 rounded border">
+      <div class="d-flex align-items-center">
+        <div class="bg-secondary rounded-circle text-white d-flex align-items-center justify-content-center me-2" style="width: 32px; height: 32px; font-size: 0.8rem;">JS</div>
+        <div>
+          <div style="font-size: 0.85rem; font-weight: 500;">João Silva</div>
+          <div class="text-muted" style="font-size: 0.75rem;">Administrador</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="main-content">
+    <div class="topbar px-4 d-flex align-items-center justify-content-between">
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb mb-0" style="font-size: 0.9rem;">
+          <li class="breadcrumb-item"><a href="#" class="text-decoration-none text-muted hover-elevate d-inline-block px-1">Home</a></li>
+          <li class="breadcrumb-item active" aria-current="page">Dashboard</li>
+        </ol>
+      </nav>
+      <div class="d-flex align-items-center gap-3">
+        <div class="input-group input-group-sm" style="width: 250px; transition: width 0.3s;" onfocusin="this.style.width='300px'" onfocusout="this.style.width='250px'">
+          <span class="input-group-text bg-light border-end-0"><i class="bi bi-search"></i></span>
+          <input type="text" class="form-control border-start-0 bg-light shadow-none" placeholder="Buscar registros...">
+        </div>
+        <button class="btn btn-sm btn-light border position-relative hover-elevate">
+          <i class="bi bi-bell"></i>
+          <span class="position-absolute top-0 start-100 translate-middle p-1 bg-danger border border-light rounded-circle animate-pulse"></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="p-4">
+      <div class="d-flex justify-content-between align-items-end mb-4">
+        <div>
+          <h2 class="mb-1" style="font-weight: 600; color: #0f172a;">Visão Executiva</h2>
+          <div class="text-muted" style="font-size: 0.9rem;">Resumo financeiro e operacional do último período.</div>
+        </div>
+        <div>
+          <select class="form-select form-select-sm hover-elevate shadow-sm" style="width: 150px; cursor: pointer;">
+            <option>Últimos 30 dias</option>
+            <option>Este Mês</option>
+            <option>Mês Passado</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="row g-3 mb-4">
+        <div class="col-md-3">
+          <div class="card p-3 hover-elevate">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <span class="text-muted small fw-semibold text-uppercase">Receita Bruta</span>
+              <i class="bi bi-graph-up-arrow text-success fs-5 transition"></i>
+            </div>
+            <div class="stat-value font-mono">R$ 1.284.500</div>
+            <div class="small text-muted mt-1"><span class="text-success"><i class="bi bi-arrow-up"></i> 8.4%</span> vs período ant.</div>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="card p-3 hover-elevate">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <span class="text-muted small fw-semibold text-uppercase">Despesas</span>
+              <i class="bi bi-graph-down-arrow text-danger fs-5 transition"></i>
+            </div>
+            <div class="stat-value font-mono">R$ 842.100</div>
+            <div class="small text-muted mt-1"><span class="text-danger"><i class="bi bi-arrow-down"></i> 2.1%</span> vs período ant.</div>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="card p-3 hover-elevate">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <span class="text-muted small fw-semibold text-uppercase">Pedidos Aprovados</span>
+              <i class="bi bi-cart-check text-primary fs-5 transition"></i>
+            </div>
+            <div class="stat-value font-mono">3,492</div>
+            <div class="small text-muted mt-1"><span class="text-success"><i class="bi bi-arrow-up"></i> 12%</span> vs período ant.</div>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="card p-3 hover-elevate">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <span class="text-muted small fw-semibold text-uppercase">Ticket Médio</span>
+              <i class="bi bi-ticket text-info fs-5 transition"></i>
+            </div>
+            <div class="stat-value font-mono">R$ 367,80</div>
+            <div class="small text-muted mt-1"><span class="text-muted"><i class="bi bi-dash"></i> 0.0%</span> vs período ant.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-lg-8">
+          <div class="card h-100 hover-elevate">
+            <div class="card-header d-flex justify-content-between align-items-center">
+              <span>Fluxo de Caixa</span>
+              <button class="btn btn-sm btn-outline-secondary"><i class="bi bi-download"></i></button>
+            </div>
+            <div class="card-body" style="cursor: crosshair;">
+              <canvas id="barChart" height="80"></canvas>
+            </div>
+          </div>
+        </div>
+        
+        <div class="col-lg-4">
+          <div class="card h-100 hover-elevate">
+            <div class="card-header">
+              Últimas Contas a Receber
+            </div>
+            <div class="table-responsive">
+              <table class="table table-hover mb-0">
+                <thead>
+                  <tr>
+                    <th>Cliente</th>
+                    <th>Valor</th>
+                    <th>Vencimento</th>
+                  </tr>
+                </thead>
+                <tbody class="font-mono" style="font-size: 0.85rem;">
+                  <tr>
+                    <td class="font-sans fw-medium">Tech Solutions SA</td>
+                    <td>R$ 15.400</td>
+                    <td><span class="badge badge-soft-success">Hoje</span></td>
+                  </tr>
+                  <tr>
+                    <td class="font-sans fw-medium">Mercado Global Ltda</td>
+                    <td>R$ 8.900</td>
+                    <td><span class="badge badge-soft-warning">Amanhã</span></td>
+                  </tr>
+                  <tr>
+                    <td class="font-sans fw-medium">Indústria Apex</td>
+                    <td>R$ 22.150</td>
+                    <td class="text-muted">15/08/2026</td>
+                  </tr>
+                  <tr>
+                    <td class="font-sans fw-medium">Comercial Silva</td>
+                    <td>R$ 4.200</td>
+                    <td class="text-muted">18/08/2026</td>
+                  </tr>
+                  <tr>
+                    <td class="font-sans fw-medium">StartUp Alpha</td>
+                    <td>R$ 1.800</td>
+                    <td class="text-muted">20/08/2026</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="card-footer bg-white border-top-0 text-center">
+              <a href="#" class="text-decoration-none small text-primary fw-medium hover-elevate d-inline-block p-1 rounded">Ver todas as contas &rarr;</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    const ctx = document.getElementById('barChart').getContext('2d');
+    new Chart(ctx, {
+      type: 'bar',
+      data: {
+        labels: ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul'],
+        datasets: [
+          {
+            label: 'Entradas',
+            data: [650, 590, 800, 810, 560, 550, 940],
+            backgroundColor: '#0f172a',
+            hoverBackgroundColor: '#1e293b',
+            borderRadius: 4
+          },
+          {
+            label: 'Saídas',
+            data: [400, 420, 600, 550, 480, 520, 700],
+            backgroundColor: '#94a3b8',
+            hoverBackgroundColor: '#64748b',
+            borderRadius: 4
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        interaction: { mode: 'index', intersect: false },
+        plugins: {
+          legend: { position: 'top', align: 'end', labels: { boxWidth: 12, font: { family: 'IBM Plex Sans' } } }
+        },
+        scales: {
+          x: { grid: { display: false } },
+          y: { border: { display: false } }
+        }
+      }
+    });
+  </script>
+</body>
+</html>

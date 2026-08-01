@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Shadcn Finance Demo</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Geist', 'sans-serif'], mono: ['Geist Mono', 'monospace'] },
+          colors: { background: '#ffffff', foreground: '#09090b', muted: '#f4f4f5', mutedForeground: '#71717a', border: '#e4e4e7', primary: '#18181b', primaryForeground: '#fafafa' }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { background-color: theme('colors.background'); color: theme('colors.foreground'); }
+    /* Mimicking Radix UI Card styling */
+    .card { border: 1px solid theme('colors.border'); border-radius: 0.5rem; background-color: #fff; box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05); }
+    .table-row { border-bottom: 1px solid theme('colors.border'); }
+    .table-row:last-child { border-bottom: none; }
+  </style>
+</head>
+<body class="p-8 antialiased font-sans">
+  <div class="max-w-6xl mx-auto space-y-8">
+    
+    <div class="flex items-center justify-between">
+      <h2 class="text-3xl font-semibold tracking-tight">Overview Financeiro</h2>
+      <div class="flex items-center space-x-2">
+        <button class="inline-flex items-center justify-center rounded-md text-sm font-medium transition-colors border border-border bg-background hover:bg-muted h-9 px-4 py-2">
+          Download CSV
+        </button>
+        <button class="inline-flex items-center justify-center rounded-md text-sm font-medium transition-colors bg-primary text-primaryForeground hover:bg-primary/90 h-9 px-4 py-2">
+          Nova Transação
+        </button>
+      </div>
+    </div>
+
+    <!-- Small Multiples (Stats) -->
+    <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+      <div class="card p-6">
+        <div class="flex flex-row items-center justify-between space-y-0 pb-2">
+          <h3 class="tracking-tight text-sm font-medium">Receita Total</h3>
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-mutedForeground"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+        </div>
+        <div>
+          <div class="text-2xl font-bold font-mono">$45,231.89</div>
+          <p class="text-xs text-mutedForeground mt-1"><span class="text-emerald-500 font-mono">+20.1%</span> vs mês passado</p>
+        </div>
+      </div>
+      <div class="card p-6">
+        <div class="flex flex-row items-center justify-between space-y-0 pb-2">
+          <h3 class="tracking-tight text-sm font-medium">Despesas</h3>
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-mutedForeground"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg>
+        </div>
+        <div>
+          <div class="text-2xl font-bold font-mono">$12,450.00</div>
+          <p class="text-xs text-mutedForeground mt-1"><span class="text-red-500 font-mono">+4.5%</span> vs mês passado</p>
+        </div>
+      </div>
+      <div class="card p-6">
+        <div class="flex flex-row items-center justify-between space-y-0 pb-2">
+          <h3 class="tracking-tight text-sm font-medium">Investimentos</h3>
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-mutedForeground"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+        </div>
+        <div>
+          <div class="text-2xl font-bold font-mono">$89,432.50</div>
+          <p class="text-xs text-mutedForeground mt-1"><span class="text-emerald-500 font-mono">+12.2%</span> vs mês passado</p>
+        </div>
+      </div>
+      <div class="card p-6">
+        <div class="flex flex-row items-center justify-between space-y-0 pb-2">
+          <h3 class="tracking-tight text-sm font-medium">Usuários Ativos</h3>
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-mutedForeground"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </div>
+        <div>
+          <div class="text-2xl font-bold font-mono">573</div>
+          <p class="text-xs text-mutedForeground mt-1"><span class="text-emerald-500 font-mono">+201</span> novos nesta semana</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Data Table -->
+    <div class="card">
+      <div class="p-6">
+        <h3 class="font-semibold tracking-tight text-lg mb-4">Transações Recentes</h3>
+        <div class="w-full overflow-auto">
+          <table class="w-full caption-bottom text-sm">
+            <thead class="[&_tr]:border-b border-border">
+              <tr class="border-b transition-colors hover:bg-muted/50 data-[state=selected]:bg-muted">
+                <th class="h-12 px-4 text-left align-middle font-medium text-mutedForeground w-[100px]">ID</th>
+                <th class="h-12 px-4 text-left align-middle font-medium text-mutedForeground">Data</th>
+                <th class="h-12 px-4 text-left align-middle font-medium text-mutedForeground">Empresa</th>
+                <th class="h-12 px-4 text-right align-middle font-medium text-mutedForeground">Valor</th>
+              </tr>
+            </thead>
+            <tbody class="[&_tr:last-child]:border-0 font-mono text-sm">
+              <tr class="table-row transition-colors hover:bg-muted/50 data-[state=selected]:bg-muted">
+                <td class="p-4 align-middle">TRX-001</td>
+                <td class="p-4 align-middle text-mutedForeground">2026-07-31 09:41:00</td>
+                <td class="p-4 align-middle font-sans">Acme Corp</td>
+                <td class="p-4 align-middle text-right font-medium">$250.00</td>
+              </tr>
+              <tr class="table-row transition-colors hover:bg-muted/50 data-[state=selected]:bg-muted">
+                <td class="p-4 align-middle">TRX-002</td>
+                <td class="p-4 align-middle text-mutedForeground">2026-07-31 10:15:30</td>
+                <td class="p-4 align-middle font-sans">Global Tech</td>
+                <td class="p-4 align-middle text-right font-medium text-red-500">-$1,250.00</td>
+              </tr>
+              <tr class="table-row transition-colors hover:bg-muted/50 data-[state=selected]:bg-muted">
+                <td class="p-4 align-middle">TRX-003</td>
+                <td class="p-4 align-middle text-mutedForeground">2026-07-31 11:22:15</td>
+                <td class="p-4 align-middle font-sans">Vercel Inc.</td>
+                <td class="p-4 align-middle text-right font-medium">$3,400.00</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    
+  </div>
+</body>
+</html>

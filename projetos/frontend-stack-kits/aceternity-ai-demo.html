@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt-br" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <title>Aceternity AI Demo</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Space Grotesk', 'Inter', 'system-ui', 'sans-serif'] },
+          colors: {
+            brand: '#0A0A0F',
+            surface: '#13131A',
+            accent: '#8B5CF6', /* Violet */
+          },
+          animation: {
+            'glow': 'glow 3s ease-in-out infinite alternate',
+            'float': 'float 6s ease-in-out infinite',
+            'pulse-glow': 'pulse-glow 2s ease-in-out infinite',
+            'slide-up': 'slideUp 0.8s ease-out',
+          },
+          keyframes: {
+            glow: { '0%': { opacity: 0.5 }, '100%': { opacity: 1 } },
+            float: { '0%, 100%': { transform: 'translateY(0)' }, '50%': { transform: 'translateY(-20px)' } },
+            'pulse-glow': { '0%, 100%': { boxShadow: '0 0 15px rgba(139, 92, 246, 0.4)' }, '50%': { boxShadow: '0 0 30px rgba(139, 92, 246, 0.8)' } },
+            slideUp: { '0%': { opacity: 0, transform: 'translateY(20px)' }, '100%': { opacity: 1, transform: 'translateY(0)' } }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { background-color: theme('colors.brand'); color: white; }
+    .gradient-text { background: linear-gradient(135deg, #8B5CF6, #D946EF); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .glass-panel { background: rgba(19, 19, 26, 0.8); border: 1px solid rgba(255,255,255,0.08); backdrop-filter: blur(12px); }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col items-center justify-center relative overflow-hidden">
+  <!-- Glowing Orb Background -->
+  <div class="absolute top-1/4 left-1/2 -translate-x-1/2 w-96 h-96 bg-accent rounded-full mix-blend-screen filter blur-[128px] opacity-20 animate-glow"></div>
+  
+  <main class="z-10 text-center px-4 max-w-4xl animate-slide-up">
+    <div class="inline-flex items-center px-3 py-1 rounded-full border border-white/10 bg-white/5 text-sm mb-8">
+      <span class="w-2 h-2 rounded-full bg-accent mr-2 animate-pulse"></span> Sistema v2.0 Online
+    </div>
+    <h1 class="text-5xl md:text-7xl font-bold mb-6 tracking-tight">
+      Inteligência <span class="gradient-text">Sem Limites</span>
+    </h1>
+    <p class="text-lg md:text-xl text-gray-400 mb-10 max-w-2xl mx-auto font-light">
+      Orquestração autônoma de fluxos de trabalho. Conecte agentes, otimize resultados e escale com precisão milimétrica.
+    </p>
+    
+    <div class="flex flex-col sm:flex-row gap-4 justify-center">
+      <button class="px-8 py-4 bg-accent text-white rounded-lg font-semibold animate-pulse-glow transition-all hover:bg-violet-500">
+        Iniciar Protocolo
+      </button>
+      <button class="px-8 py-4 glass-panel text-white rounded-lg font-semibold hover:bg-white/10 transition-all">
+        Ver Documentação
+      </button>
+    </div>
+    
+    <div class="mt-20 grid grid-cols-1 md:grid-cols-3 gap-6 animate-slide-up" style="animation-delay: 0.2s; animation-fill-mode: both;">
+      <div class="glass-panel p-6 rounded-xl text-left animate-float" style="animation-delay: 0s;">
+        <h3 class="text-xl font-bold text-white mb-2">Processamento Real-time</h3>
+        <p class="text-sm text-gray-400">Modelos executando análises em nanossegundos com latência zero.</p>
+      </div>
+      <div class="glass-panel p-6 rounded-xl text-left animate-float" style="animation-delay: 1s;">
+        <h3 class="text-xl font-bold text-white mb-2">Redes Neurais</h3>
+        <p class="text-sm text-gray-400">Arquitetura profunda e adaptável aos seus dados empresariais.</p>
+      </div>
+      <div class="glass-panel p-6 rounded-xl text-left animate-float" style="animation-delay: 2s;">
+        <h3 class="text-xl font-bold text-white mb-2">Segurança Quântica</h3>
+        <p class="text-sm text-gray-400">Criptografia end-to-end com isolamento total de processos.</p>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

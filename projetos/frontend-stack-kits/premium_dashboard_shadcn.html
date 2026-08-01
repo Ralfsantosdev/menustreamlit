@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Shadcn Finance - Premium Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/feather-icons"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Geist', 'sans-serif'], mono: ['Geist Mono', 'monospace'] },
+          colors: { background: '#ffffff', foreground: '#09090b', muted: '#f4f4f5', mutedForeground: '#71717a', border: '#e4e4e7', primary: '#18181b', primaryForeground: '#fafafa' }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { background-color: theme('colors.background'); color: theme('colors.foreground'); }
+    
+    .card { border: 1px solid theme('colors.border'); border-radius: 0.5rem; background-color: #fff; box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05); transition: all 0.2s ease-out; }
+    .card:hover { border-color: rgba(24, 24, 27, 0.15); box-shadow: 0 8px 24px -8px rgba(0,0,0,0.08); transform: translateY(-2px); cursor: pointer; }
+    
+    .table-row { border-bottom: 1px solid theme('colors.border'); transition: background-color 0.15s, transform 0.15s; cursor: pointer; }
+    .table-row:last-child { border-bottom: none; }
+    .table-row:hover { background-color: theme('colors.muted'); }
+    
+    .btn { transition: all 0.15s ease; cursor: pointer; }
+    .btn:active { transform: scale(0.96); }
+    .btn-primary:hover { box-shadow: 0 4px 12px rgba(24, 24, 27, 0.2); }
+    
+    .nav-link { position: relative; transition: color 0.2s; }
+    .nav-link::after { content: ''; position: absolute; width: 0; height: 2px; bottom: -4px; left: 0; background-color: theme('colors.foreground'); transition: width 0.2s ease; }
+    .nav-link:hover::after { width: 100%; }
+    
+    .user-op { transition: background-color 0.15s, padding-left 0.2s; cursor: pointer; }
+    .user-op:hover { background-color: theme('colors.muted'); padding-left: 0.5rem; border-radius: 0.5rem; }
+    
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-thumb { background: #d4d4d8; border-radius: 10px; }
+  </style>
+</head>
+<body class="antialiased font-sans min-h-screen flex flex-col">
+  
+  <!-- Header -->
+  <header class="border-b border-border sticky top-0 bg-background/80 backdrop-blur-md z-10">
+    <div class="flex h-16 items-center px-6 max-w-[1400px] mx-auto w-full">
+      <div class="flex items-center gap-2 font-semibold mr-8 cursor-pointer group">
+        <div class="w-6 h-6 bg-primary text-primaryForeground rounded-md flex items-center justify-center transition-transform group-hover:rotate-90">▲</div>
+        <span class="group-hover:text-mutedForeground transition-colors">Capital.</span>
+      </div>
+      <nav class="flex items-center space-x-6 text-sm font-medium text-mutedForeground">
+        <a href="#" class="nav-link text-foreground">Visão Geral</a>
+        <a href="#" class="nav-link hover:text-foreground">Transações</a>
+        <a href="#" class="nav-link hover:text-foreground">Ativos</a>
+        <a href="#" class="nav-link hover:text-foreground">Relatórios</a>
+      </nav>
+      <div class="ml-auto flex items-center space-x-4">
+        <div class="relative group">
+          <i data-feather="search" class="absolute left-2.5 top-2.5 h-4 w-4 text-mutedForeground group-focus-within:text-primary transition-colors"></i>
+          <input type="search" placeholder="Buscar (⌘K)" class="flex h-9 w-64 rounded-md border border-border bg-transparent px-3 py-1 text-sm shadow-sm transition-all focus:w-72 focus:border-primary file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-mutedForeground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring pl-8">
+        </div>
+        <img src="https://i.pravatar.cc/150?img=68" class="w-8 h-8 rounded-full border border-border cursor-pointer hover:border-primary transition-colors hover:scale-105 active:scale-95">
+      </div>
+    </div>
+  </header>
+
+  <!-- Main -->
+  <main class="flex-1 p-8 max-w-[1400px] mx-auto w-full space-y-8">
+    <div class="flex items-center justify-between space-y-2">
+      <h2 class="text-3xl font-bold tracking-tight">Dashboard</h2>
+      <div class="flex items-center space-x-2">
+        <div class="flex rounded-md border border-border p-1 bg-muted">
+          <button class="btn px-3 py-1 text-sm font-medium rounded bg-background shadow-sm">Hoje</button>
+          <button class="btn px-3 py-1 text-sm font-medium text-mutedForeground hover:text-foreground hover:bg-background/50 rounded">Semana</button>
+          <button class="btn px-3 py-1 text-sm font-medium text-mutedForeground hover:text-foreground hover:bg-background/50 rounded">Mês</button>
+        </div>
+        <button class="btn btn-primary inline-flex items-center justify-center rounded-md text-sm font-medium bg-primary text-primaryForeground shadow hover:bg-primary/90 h-9 px-4 py-2 group">
+          <i data-feather="download" class="w-4 h-4 mr-2 group-hover:-translate-y-[2px] transition-transform"></i> Download Relatório
+        </button>
+      </div>
+    </div>
+
+    <!-- Stats -->
+    <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+      <div class="card p-6 group">
+        <div class="flex flex-row items-center justify-between space-y-0 pb-2">
+          <h3 class="tracking-tight text-sm font-medium">Patrimônio Líquido</h3>
+          <i data-feather="dollar-sign" class="w-4 h-4 text-mutedForeground group-hover:text-primary transition-colors group-hover:scale-110"></i>
+        </div>
+        <div>
+          <div class="text-2xl font-bold font-mono">$2.45M</div>
+          <p class="text-xs text-mutedForeground mt-1 font-mono group-hover:text-emerald-600 transition-colors">+180.1% vs ano ant.</p>
+        </div>
+      </div>
+      <div class="card p-6 group">
+        <div class="flex flex-row items-center justify-between space-y-0 pb-2">
+          <h3 class="tracking-tight text-sm font-medium">Receita Mês</h3>
+          <i data-feather="trending-up" class="w-4 h-4 text-mutedForeground group-hover:text-primary transition-colors group-hover:scale-110"></i>
+        </div>
+        <div>
+          <div class="text-2xl font-bold font-mono">$45,231.89</div>
+          <p class="text-xs text-mutedForeground mt-1 font-mono group-hover:text-emerald-600 transition-colors">+20.1% vs mês ant.</p>
+        </div>
+      </div>
+      <div class="card p-6 group">
+        <div class="flex flex-row items-center justify-between space-y-0 pb-2">
+          <h3 class="tracking-tight text-sm font-medium">Fluxo de Caixa</h3>
+          <i data-feather="activity" class="w-4 h-4 text-mutedForeground group-hover:text-primary transition-colors group-hover:scale-110"></i>
+        </div>
+        <div>
+          <div class="text-2xl font-bold font-mono">$12,450.00</div>
+          <p class="text-xs text-mutedForeground mt-1 font-mono group-hover:text-emerald-600 transition-colors">+12.2% vs mês ant.</p>
+        </div>
+      </div>
+      <div class="card p-6 group">
+        <div class="flex flex-row items-center justify-between space-y-0 pb-2">
+          <h3 class="tracking-tight text-sm font-medium">Taxa de Conversão</h3>
+          <i data-feather="pie-chart" class="w-4 h-4 text-mutedForeground group-hover:text-primary transition-colors group-hover:scale-110"></i>
+        </div>
+        <div>
+          <div class="text-2xl font-bold font-mono">14.2%</div>
+          <p class="text-xs text-mutedForeground mt-1 font-mono group-hover:text-emerald-600 transition-colors">+2.4% vs mês ant.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Charts & Table -->
+    <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-7">
+      <div class="card col-span-4 p-6 cursor-crosshair">
+        <h3 class="font-semibold tracking-tight text-lg mb-4 flex items-center justify-between">Performance <button class="btn p-1 hover:bg-muted rounded"><i data-feather="more-horizontal" class="w-4 h-4 text-mutedForeground"></i></button></h3>
+        <div class="h-[300px]">
+          <canvas id="financeChart"></canvas>
+        </div>
+      </div>
+      <div class="card col-span-3 p-6 flex flex-col cursor-default">
+        <h3 class="font-semibold tracking-tight text-lg mb-4 flex items-center justify-between">Operações Recentes <button class="btn p-1 hover:bg-muted rounded"><i data-feather="external-link" class="w-4 h-4 text-mutedForeground"></i></button></h3>
+        <p class="text-sm text-mutedForeground mb-4">Você fez 264 transações este mês.</p>
+        <div class="space-y-2 flex-1 overflow-auto pr-2">
+          
+          <div class="flex items-center user-op py-2">
+            <div class="w-9 h-9 rounded-full bg-muted flex items-center justify-center font-bold text-sm border border-border">OM</div>
+            <div class="ml-4 space-y-1">
+              <p class="text-sm font-medium leading-none">Olivia Martin</p>
+              <p class="text-sm text-mutedForeground">olivia.martin@email.com</p>
+            </div>
+            <div class="ml-auto font-medium font-mono text-emerald-600">+$1,999.00</div>
+          </div>
+          
+          <div class="flex items-center user-op py-2">
+            <div class="w-9 h-9 rounded-full bg-muted flex items-center justify-center font-bold text-sm border border-border">JL</div>
+            <div class="ml-4 space-y-1">
+              <p class="text-sm font-medium leading-none">Jackson Lee</p>
+              <p class="text-sm text-mutedForeground">jackson.lee@email.com</p>
+            </div>
+            <div class="ml-auto font-medium font-mono text-emerald-600">+$39.00</div>
+          </div>
+
+          <div class="flex items-center user-op py-2">
+            <div class="w-9 h-9 rounded-full bg-muted flex items-center justify-center font-bold text-sm border border-border">IN</div>
+            <div class="ml-4 space-y-1">
+              <p class="text-sm font-medium leading-none">Isabella Nguyen</p>
+              <p class="text-sm text-mutedForeground">isabella.nguyen@email.com</p>
+            </div>
+            <div class="ml-auto font-medium font-mono text-emerald-600">+$299.00</div>
+          </div>
+          
+          <div class="flex items-center user-op py-2">
+            <div class="w-9 h-9 rounded-full bg-muted flex items-center justify-center font-bold text-sm border border-border">WK</div>
+            <div class="ml-4 space-y-1">
+              <p class="text-sm font-medium leading-none">William Kim</p>
+              <p class="text-sm text-mutedForeground">will@email.com</p>
+            </div>
+            <div class="ml-auto font-medium font-mono text-red-500">-$99.00</div>
+          </div>
+          
+          <div class="flex items-center user-op py-2">
+            <div class="w-9 h-9 rounded-full bg-muted flex items-center justify-center font-bold text-sm border border-border">SD</div>
+            <div class="ml-4 space-y-1">
+              <p class="text-sm font-medium leading-none">Sofia Davis</p>
+              <p class="text-sm text-mutedForeground">sofia.davis@email.com</p>
+            </div>
+            <div class="ml-auto font-medium font-mono text-emerald-600">+$39.00</div>
+          </div>
+          
+        </div>
+      </div>
+    </div>
+
+  </main>
+  
+  <script>
+    feather.replace();
+    const ctx = document.getElementById('financeChart').getContext('2d');
+    new Chart(ctx, {
+      type: 'bar',
+      data: {
+        labels: ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'],
+        datasets: [{
+          label: 'Total ($)',
+          data: [1500, 2300, 3400, 2200, 4500, 3100, 5200, 4800, 6000, 5800, 7200, 8100],
+          backgroundColor: '#18181b',
+          hoverBackgroundColor: '#3f3f46',
+          borderRadius: 4,
+          barPercentage: 0.6
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        interaction: { mode: 'index', intersect: false },
+        plugins: { legend: { display: false } },
+        scales: {
+          x: { grid: { display: false }, ticks: { font: { family: 'Geist Mono' } } },
+          y: { border: { display: false }, ticks: { font: { family: 'Geist Mono' } } }
+        }
+      }
+    });
+  </script>
+</body>
+</html>

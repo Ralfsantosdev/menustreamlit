@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt-br" data-theme="corporate">
+<head>
+  <meta charset="UTF-8">
+  <title>DaisyUI Business Demo</title>
+  <link href="https://cdn.jsdelivr.net/npm/daisyui@4.12.10/dist/full.min.css" rel="stylesheet" type="text/css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      /* Overriding DaisyUI Corporate Theme */
+      --p: 185 100% 25%; /* Deep Teal #006064 */
+      --b1: 45 30% 98%; /* Warm Off-white #FBFAF7 */
+      --bc: 0 0% 15%; /* Near black */
+    }
+    body { font-family: 'Public Sans', sans-serif; background-color: hsl(var(--b1)); color: hsl(var(--bc)); }
+    h1, h2, h3, h4, .font-heading { font-family: 'Manrope', sans-serif; }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <div class="navbar bg-base-100 border-b border-base-200 px-8">
+    <div class="flex-1">
+      <a class="text-xl font-heading font-bold text-primary">SynergyB2B</a>
+    </div>
+    <div class="flex-none gap-4">
+      <ul class="menu menu-horizontal px-1 font-medium text-sm">
+        <li><a>Soluções</a></li>
+        <li><a>Preços</a></li>
+        <li><a>Contato</a></li>
+      </ul>
+      <a class="btn btn-primary btn-sm rounded-md px-6 text-white">Agendar Demo</a>
+    </div>
+  </div>
+
+  <!-- Hero Section -->
+  <div class="hero min-h-[60vh] bg-base-100">
+    <div class="hero-content text-center">
+      <div class="max-w-2xl">
+        <h1 class="text-5xl font-heading font-extrabold leading-tight mb-6">Simplifique a gestão da sua equipe com dados precisos.</h1>
+        <p class="py-6 text-lg text-base-content/80">Plataforma completa para empresas que buscam eficiência operacional sem complexidade técnica. Focada em resultados, não em ferramentas.</p>
+        <div class="flex justify-center gap-4 mt-4">
+          <button class="btn btn-primary btn-lg rounded-md px-8 text-white">Começar Grátis</button>
+          <button class="btn btn-outline btn-lg rounded-md px-8">Falar com Vendas</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Stats Row -->
+  <div class="bg-white py-12 border-y border-base-200">
+    <div class="container mx-auto px-4 flex justify-center">
+      <div class="stats stats-vertical lg:stats-horizontal shadow-sm border border-base-200">
+        <div class="stat px-8">
+          <div class="stat-title text-base-content/70">Empresas Ativas</div>
+          <div class="stat-value text-primary font-heading">4,200+</div>
+          <div class="stat-desc">Crescimento de 21% este mês</div>
+        </div>
+        <div class="stat px-8">
+          <div class="stat-title text-base-content/70">Horas Economizadas</div>
+          <div class="stat-value text-primary font-heading">1.2M</div>
+          <div class="stat-desc">Automatização de processos</div>
+        </div>
+        <div class="stat px-8">
+          <div class="stat-title text-base-content/70">Satisfação do Cliente</div>
+          <div class="stat-value text-primary font-heading">99.8%</div>
+          <div class="stat-desc">Avaliação média NPS</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FAQ / Collapse -->
+  <div class="container mx-auto px-4 py-20 max-w-3xl">
+    <h2 class="text-3xl font-heading font-bold text-center mb-10">Perguntas Frequentes</h2>
+    
+    <div class="collapse collapse-plus bg-white border border-base-200 mb-4 rounded-md">
+      <input type="radio" name="my-accordion-3" checked="checked" /> 
+      <div class="collapse-title text-lg font-medium font-heading">Como funciona a integração com outros sistemas?</div>
+      <div class="collapse-content text-base-content/80"><p>Oferecemos API REST completa e integrações nativas com os principais CRMs e ERPs do mercado.</p></div>
+    </div>
+    
+    <div class="collapse collapse-plus bg-white border border-base-200 mb-4 rounded-md">
+      <input type="radio" name="my-accordion-3" /> 
+      <div class="collapse-title text-lg font-medium font-heading">Qual o tempo médio de implementação?</div>
+      <div class="collapse-content text-base-content/80"><p>Para pequenas empresas, o setup leva cerca de 2 horas. Operações enterprise têm um prazo de 1 a 2 semanas.</p></div>
+    </div>
+  </div>
+</body>
+</html>
